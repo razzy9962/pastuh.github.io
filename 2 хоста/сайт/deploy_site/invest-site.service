@@ -1,0 +1,17 @@
+# systemd-служба сайта. Установка: /opt/invest-bot, пользователь site, файл окружения /opt/invest-bot/.env
+[Unit]
+Description=Invest terminal site (site_app.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=site
+WorkingDirectory=/opt/invest-bot
+EnvironmentFile=/opt/invest-bot/.env
+Environment=PORT=8080
+ExecStart=/opt/invest-bot/.venv/bin/python site_app.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

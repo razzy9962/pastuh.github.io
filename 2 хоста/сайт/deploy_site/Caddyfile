@@ -1,0 +1,5 @@
+# Caddy получает HTTPS-сертификат сам. Замените домен на свой (например, invest-site.example.ru).
+invest-site.example.ru {
+    reverse_proxy 127.0.0.1:8080
+    header X-Robots-Tag "noindex, nofollow, noarchive"
+}
