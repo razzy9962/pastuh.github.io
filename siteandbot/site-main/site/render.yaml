@@ -1,0 +1,28 @@
+services:
+  # Сайт (терминал и демо-режим). Отдельный сервис, отдельный аккаунт Render.
+  # Бот — в другом репозитории (invest-subscription-bot), на другом аккаунте.
+  # Оба подключаются к одной базе Neon (DATABASE_URL), поэтому данные синхронизированы.
+  - type: web
+    name: invest-site
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_2
+        sync: false
+      - key: TERMINAL_AUTHOR_DESK
+        value: "0"
+      # Background trading/radar loops stay off on the free web service.
+      - key: TERMINAL_TRADING
+        value: "0"
+      - key: PYTHON_VERSION
+        value: "3.12.8"

@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: invest-subscription-bot
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python render_app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_2
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      # Сайт вынесен в отдельный сервис (site_app.py): бот его не отдаёт, ссылки ведут на сайт.
+      - key: SERVE_SITE
+        value: "0"
+      - key: SITE_PUBLIC_URL
+        sync: false
